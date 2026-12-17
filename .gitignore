@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.db
+.env
+errors.jsonl
+.pytest_cache/
+# Assignment brief from Prewise: not ours to publish
+*.docx
+# Superseded / duplicate eval runs; named result folders are the cited ones
+eval/results/2026*/
+eval/results/latest/
