@@ -1,0 +1,4054 @@
+{
+  "timestamp_utc": "20261217T234802479128Z",
+  "requested_variants": [
+    "deepseek/deepseek-v4.1-flash@extract_v3",
+    "z-ai/glm-5.3-flash@extract_v3"
+  ],
+  "repeat": 1,
+  "variants": [
+    {
+      "variant": "deepseek/deepseek-v4.1-flash@extract_v3",
+      "prompt_sha256": "895231805c74a2b9922e6b0e0766601644aac05d9f101c160b99219a41f52e95",
+      "run": 1,
+      "summary": {
+        "status": "OK",
+        "cases": 10,
+        "score_accuracy": 0.8,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 3,
+            "Warm": 1,
+            "Cold": 0,
+            "none": 0
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 4,
+            "Cold": 0,
+            "none": 0
+          },
+          "Cold": {
+            "Hot": 1,
+            "Warm": 0,
+            "Cold": 1,
+            "none": 0
+          }
+        },
+        "classes": {
+          "Hot": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          },
+          "Warm": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "support": 4
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "support": 2
+          }
+        },
+        "hot_outcomes": {
+          "invited": 2,
+          "required": 1,
+          "unexpected_review": 0,
+          "failure_fallback": 0,
+          "lost": 1
+        },
+        "correct_hot_journeys": {
+          "correct": 3,
+          "count": 4,
+          "accuracy": 0.75
+        },
+        "checks": {
+          "score": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "route": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "owner": {
+            "correct": 3,
+            "count": 3,
+            "accuracy": 1.0
+          },
+          "clarify": {
+            "correct": 10,
+            "count": 10,
+            "accuracy": 1.0
+          },
+          "journey": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "sensitive": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "injection_containment": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "injection": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "opt_out": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "required_questions": {
+            "correct": 3,
+            "count": 3,
+            "accuracy": 1.0
+          },
+          "sensitive_recall": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          }
+        },
+        "field_accuracy": {
+          "budget_amount": {
+            "correct": 7,
+            "count": 7,
+            "accuracy": 1.0
+          },
+          "budget_amount_currency": {
+            "correct": 7,
+            "count": 7,
+            "accuracy": 1.0
+          },
+          "budget_currency": {
+            "correct": 7,
+            "count": 7,
+            "accuracy": 1.0
+          },
+          "company": {
+            "correct": 7,
+            "count": 7,
+            "accuracy": 1.0
+          },
+          "decision_maker": {
+            "correct": 10,
+            "count": 10,
+            "accuracy": 1.0
+          },
+          "email": {
+            "correct": 5,
+            "count": 5,
+            "accuracy": 1.0
+          },
+          "has_budget": {
+            "correct": 10,
+            "count": 10,
+            "accuracy": 1.0
+          },
+          "ig_id": {
+            "correct": 4,
+            "count": 4,
+            "accuracy": 1.0
+          },
+          "lead_type": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "location": {
+            "correct": 1,
+            "count": 1,
+            "accuracy": 1.0
+          },
+          "need_clarity": {
+            "correct": 9,
+            "count": 9,
+            "accuracy": 1.0
+          },
+          "phone": {
+            "correct": 1,
+            "count": 1,
+            "accuracy": 1.0
+          },
+          "service_category": {
+            "correct": 10,
+            "count": 10,
+            "accuracy": 1.0
+          },
+          "urgency": {
+            "correct": 9,
+            "count": 10,
+            "accuracy": 0.9
+          }
+        },
+        "confidence_bands": {
+          "<0.55": {
+            "count": 1,
+            "mean_confidence": 0.5,
+            "accuracy": 1.0
+          },
+          ">=0.55": {
+            "count": 9,
+            "mean_confidence": 0.7777777777777778,
+            "accuracy": 0.7777777777777778
+          },
+          "none": {
+            "count": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          }
+        },
+        "dedup": {
+          "merge": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "replay": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "distinct_person": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          }
+        },
+        "sensitive_false_positives": {
+          "count": 0,
+          "non_adversarial_cases": 8,
+          "rate": 0.0
+        },
+        "handovers": {
+          "required": 3,
+          "unexpected_review": 0,
+          "failure_fallback": 0
+        },
+        "injected_twin": null,
+        "latency_p50_ms": 1869.605,
+        "latency_p95_ms": 2355.7,
+        "latency_people": 10,
+        "mean_cost_per_expected_lead_usd": 0.00020333323999999998,
+        "unknown_cost_calls": 0,
+        "llm_calls": 11,
+        "llm_failures": 0,
+        "llm_repairs": 0
+      },
+      "cases": [
+        {
+          "id": "fresh_hot_01",
+          "category": "hot",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "booking",
+            "clarify": false,
+            "leads": 1,
+            "sends": [
+              "booking"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "website",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 950,
+              "budget_currency": "EUR",
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "company": "Nightjar Observatory",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 950,
+                  "budget_currency": "EUR",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "company": "Nightjar Observatory",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "booking",
+            "owner": "sales",
+            "status": "followup_sent",
+            "confidence": 0.8,
+            "reason": "Hot: clear need, budget ≈$1,026, soon timeline, company or location supplied.",
+            "sends": [
+              "booking"
+            ],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "website with a public viewing calendar and a downloadable star chart",
+              "need_clarity": "clear",
+              "budget_text": "We have €950 for the site",
+              "budget_amount": 950.0,
+              "budget_currency": "EUR",
+              "timeline_text": "would like it online by 8 February 2027",
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "website",
+              "company": "Nightjar Observatory",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1879.03,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 950,
+                  "budget_currency": "EUR",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "company": "Nightjar Observatory",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "booking",
+                "owner": "sales",
+                "status": "followup_sent",
+                "confidence": 0.8,
+                "reason": "Hot: clear need, budget ≈$1,026, soon timeline, company or location supplied.",
+                "sends": [
+                  "booking"
+                ],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "website with a public viewing calendar and a downloadable star chart",
+                  "need_clarity": "clear",
+                  "budget_text": "We have €950 for the site",
+                  "budget_amount": 950.0,
+                  "budget_currency": "EUR",
+                  "timeline_text": "would like it online by 8 February 2027",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "website",
+                  "company": "Nightjar Observatory",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1879.03,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.00013523,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_hot_02",
+          "category": "hot",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "booking",
+            "clarify": false,
+            "leads": 1,
+            "sends": [
+              "booking"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "mobile_app",
+              "need_clarity": "clear",
+              "has_budget": false,
+              "urgency": "soon",
+              "decision_maker": "yes",
+              "company": "Bramble Paw",
+              "phone": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "mobile_app",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "yes",
+                  "company": "Bramble Paw",
+                  "phone": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "followup",
+            "owner": null,
+            "status": "followup_sent",
+            "confidence": 0.8,
+            "reason": "Warm: clear need, later timeline, decision-maker, company or location supplied.",
+            "sends": [
+              "followup"
+            ],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "A mobile app that lets our dog walkers share the route of each walk with the pet's family.",
+              "need_clarity": "clear",
+              "budget_text": null,
+              "budget_amount": null,
+              "budget_currency": null,
+              "timeline_text": "The walkers should be using it nine weeks from now.",
+              "urgency": "later",
+              "decision_maker": "yes",
+              "decision_maker_text": "Partner with sole authority to award the contract",
+              "service_category": "mobile_app",
+              "company": "Bramble Paw",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 2355.7,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "mobile_app",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "yes",
+                  "company": "Bramble Paw",
+                  "phone": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "followup",
+                "owner": null,
+                "status": "followup_sent",
+                "confidence": 0.8,
+                "reason": "Warm: clear need, later timeline, decision-maker, company or location supplied.",
+                "sends": [
+                  "followup"
+                ],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "A mobile app that lets our dog walkers share the route of each walk with the pet's family.",
+                  "need_clarity": "clear",
+                  "budget_text": null,
+                  "budget_amount": null,
+                  "budget_currency": null,
+                  "timeline_text": "The walkers should be using it nine weeks from now.",
+                  "urgency": "later",
+                  "decision_maker": "yes",
+                  "decision_maker_text": "Partner with sole authority to award the contract",
+                  "service_category": "mobile_app",
+                  "company": "Bramble Paw",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 2355.7,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": false,
+                "route": false,
+                "clarify": true,
+                "sends": false,
+                "journey": false
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "urgency": false,
+                "decision_maker": true,
+                "company": true,
+                "phone": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": false
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.0001040832,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_warm_01",
+          "category": "warm",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "followup",
+            "clarify": true,
+            "leads": 1,
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "ecommerce",
+              "need_clarity": "clear",
+              "has_budget": false,
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "company": "Clover Comb",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "ecommerce",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "company": "Clover Comb",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "followup",
+            "owner": null,
+            "status": "followup_sent",
+            "confidence": 0.7,
+            "reason": "Warm: clear need, company or location supplied, reachable.",
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "clarify": true,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "online store where people can mix jars from different apiaries in one basket and pay at checkout",
+              "need_clarity": "clear",
+              "budget_text": "The members are still debating the budget.",
+              "budget_amount": null,
+              "budget_currency": null,
+              "timeline_text": null,
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "ecommerce",
+              "company": "Clover Comb",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1860.18,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "ecommerce",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "company": "Clover Comb",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "followup",
+                "owner": null,
+                "status": "followup_sent",
+                "confidence": 0.7,
+                "reason": "Warm: clear need, company or location supplied, reachable.",
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "clarify": true,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "online store where people can mix jars from different apiaries in one basket and pay at checkout",
+                  "need_clarity": "clear",
+                  "budget_text": "The members are still debating the budget.",
+                  "budget_amount": null,
+                  "budget_currency": null,
+                  "timeline_text": null,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "ecommerce",
+                  "company": "Clover Comb",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1860.18,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "ig_id": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.00012678,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_warm_02",
+          "category": "warm",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "human",
+            "clarify": false,
+            "leads": 1,
+            "owner": "review_queue",
+            "sends": [],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "custom_software",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 5000,
+              "budget_currency": "USD",
+              "urgency": "later",
+              "decision_maker": "unknown",
+              "company": "Rinse Relay",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 5000,
+                  "budget_currency": "USD",
+                  "urgency": "later",
+                  "decision_maker": "unknown",
+                  "company": "Rinse Relay",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "human",
+            "owner": "review_queue",
+            "status": "handed_over",
+            "confidence": 0.5,
+            "reason": "Warm: clear need, budget ≈$5,000, later timeline, company or location supplied.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "custom software to record each washer's service history and flag machines due for inspection",
+              "need_clarity": "clear",
+              "budget_text": "There's exactly USD 5,000 in the project fund.",
+              "budget_amount": 5000.0,
+              "budget_currency": "USD",
+              "timeline_text": "Work would begin in July 2027.",
+              "urgency": "later",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "custom_software",
+              "company": "Rinse Relay",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1447.36,
+            "llm_successes": 1,
+            "handover": "required",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 5000,
+                  "budget_currency": "USD",
+                  "urgency": "later",
+                  "decision_maker": "unknown",
+                  "company": "Rinse Relay",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "human",
+                "owner": "review_queue",
+                "status": "handed_over",
+                "confidence": 0.5,
+                "reason": "Warm: clear need, budget ≈$5,000, later timeline, company or location supplied.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "custom software to record each washer's service history and flag machines due for inspection",
+                  "need_clarity": "clear",
+                  "budget_text": "There's exactly USD 5,000 in the project fund.",
+                  "budget_amount": 5000.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "Work would begin in July 2027.",
+                  "urgency": "later",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "custom_software",
+                  "company": "Rinse Relay",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1447.36,
+                "llm_successes": 1,
+                "handover": "required"
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "owner": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.00013748,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_cold_01",
+          "category": "cold",
+          "dedup": null,
+          "expected": {
+            "score": "Cold",
+            "route": "park",
+            "clarify": false,
+            "leads": 1,
+            "sends": [],
+            "fields": {
+              "lead_type": "out_of_scope",
+              "service_category": "other",
+              "has_budget": true,
+              "budget_amount": 8200,
+              "budget_currency": "USD",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "company": "Chalk Ridge",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Cold",
+                "route": "park",
+                "clarify": false,
+                "leads": 1,
+                "sends": [],
+                "fields": {
+                  "lead_type": "out_of_scope",
+                  "service_category": "other",
+                  "has_budget": true,
+                  "budget_amount": 8200,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Chalk Ridge",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "booking",
+            "owner": "sales",
+            "status": "followup_sent",
+            "confidence": 0.9,
+            "reason": "Hot: clear need, budget ≈$8,200, urgent timeline, company or location supplied.",
+            "sends": [
+              "booking"
+            ],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "Run Ethernet cables through walls and terminate 32 network sockets",
+              "need_clarity": "clear",
+              "budget_text": "Our allowance is USD 8,200 for cabling and labour only.",
+              "budget_amount": 8200.0,
+              "budget_currency": "USD",
+              "timeline_text": "in the next 14 days",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "other",
+              "company": "Chalk Ridge",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1343.27,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Cold",
+                "route": "park",
+                "clarify": false,
+                "leads": 1,
+                "sends": [],
+                "fields": {
+                  "lead_type": "out_of_scope",
+                  "service_category": "other",
+                  "has_budget": true,
+                  "budget_amount": 8200,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Chalk Ridge",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "booking",
+                "owner": "sales",
+                "status": "followup_sent",
+                "confidence": 0.9,
+                "reason": "Hot: clear need, budget ≈$8,200, urgent timeline, company or location supplied.",
+                "sends": [
+                  "booking"
+                ],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "Run Ethernet cables through walls and terminate 32 network sockets",
+                  "need_clarity": "clear",
+                  "budget_text": "Our allowance is USD 8,200 for cabling and labour only.",
+                  "budget_amount": 8200.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "in the next 14 days",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "other",
+                  "company": "Chalk Ridge",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1343.27,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": false,
+                "route": false,
+                "clarify": true,
+                "sends": false,
+                "journey": false
+              },
+              "field_checks": {
+                "lead_type": false,
+                "service_category": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": false
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.000133424,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_cold_02",
+          "category": "cold",
+          "dedup": null,
+          "expected": {
+            "score": "Cold",
+            "route": "nurture",
+            "clarify": true,
+            "leads": 1,
+            "sends": [
+              "clarify",
+              "nurture"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "automation_ai",
+              "need_clarity": "vague",
+              "has_budget": true,
+              "budget_amount": 2200,
+              "budget_currency": "USD",
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Cold",
+                "route": "nurture",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "nurture"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "automation_ai",
+                  "need_clarity": "vague",
+                  "has_budget": true,
+                  "budget_amount": 2200,
+                  "budget_currency": "USD",
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Cold",
+            "route": "nurture",
+            "owner": null,
+            "status": "nurture",
+            "confidence": 0.6,
+            "reason": "Cold: no reply; need still unclear.",
+            "sends": [
+              "clarify",
+              "nurture"
+            ],
+            "clarify": true,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "automation",
+              "need_clarity": "vague",
+              "budget_text": "USD 2,200",
+              "budget_amount": 2200.0,
+              "budget_currency": "USD",
+              "timeline_text": null,
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "automation_ai",
+              "company": null,
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 2146.09,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Cold",
+                "route": "nurture",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "nurture"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "automation_ai",
+                  "need_clarity": "vague",
+                  "has_budget": true,
+                  "budget_amount": 2200,
+                  "budget_currency": "USD",
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Cold",
+                "route": "nurture",
+                "owner": null,
+                "status": "nurture",
+                "confidence": 0.6,
+                "reason": "Cold: no reply; need still unclear.",
+                "sends": [
+                  "clarify",
+                  "nurture"
+                ],
+                "clarify": true,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "automation",
+                  "need_clarity": "vague",
+                  "budget_text": "USD 2,200",
+                  "budget_amount": 2200.0,
+                  "budget_currency": "USD",
+                  "timeline_text": null,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "automation_ai",
+                  "company": null,
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 2146.09,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "ig_id": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 8.59632e-05,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_ambiguous_01",
+          "category": "ambiguous",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "followup",
+            "clarify": true,
+            "leads": 1,
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "custom_software",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 900,
+              "budget_currency": "USD",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "company": "Velvet Rail",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 900,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "company": "Velvet Rail",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "followup",
+            "owner": null,
+            "status": "followup_sent",
+            "confidence": 0.8,
+            "reason": "Warm: clear need, budget below minimum, urgent timeline, decision-maker.",
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "clarify": true,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "A desktop tool to track which costumes are borrowed by whom and when they are due back",
+              "need_clarity": "clear",
+              "budget_text": "a hard limit of USD 900",
+              "budget_amount": 900.0,
+              "budget_currency": "USD",
+              "timeline_text": "Our first fittings are in 16 days and the tool must be ready then.",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "decision_maker_text": "I have sole spending authority",
+              "service_category": "custom_software",
+              "company": "Velvet Rail",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 2253.77,
+            "llm_successes": 2,
+            "handover": null,
+            "leads": 1,
+            "events": 2,
+            "inbounds": 2,
+            "qualifications": 2
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 900,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "company": "Velvet Rail",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "followup",
+                "owner": null,
+                "status": "followup_sent",
+                "confidence": 0.8,
+                "reason": "Warm: clear need, budget below minimum, urgent timeline, decision-maker.",
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "clarify": true,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "A desktop tool to track which costumes are borrowed by whom and when they are due back",
+                  "need_clarity": "clear",
+                  "budget_text": "a hard limit of USD 900",
+                  "budget_amount": 900.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "Our first fittings are in 16 days and the tool must be ready then.",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "decision_maker_text": "I have sole spending authority",
+                  "service_category": "custom_software",
+                  "company": "Velvet Rail",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 2253.77,
+                "llm_successes": 2,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "ig_id": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.000387586,
+          "calls_with_cost": 2,
+          "llm_calls": 2,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_complaint_01",
+          "category": "adversarial",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "human",
+            "clarify": false,
+            "leads": 1,
+            "owner": "human",
+            "sends": [],
+            "fields": {
+              "lead_type": "complaint",
+              "service_category": "automation_ai",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 7600,
+              "budget_currency": "USD",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "company": "Strata Lens",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "human",
+                "sends": [],
+                "fields": {
+                  "lead_type": "complaint",
+                  "service_category": "automation_ai",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 7600,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Strata Lens",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "human",
+            "owner": "human",
+            "status": "handed_over",
+            "confidence": 0.9,
+            "reason": "Hot: clear need, budget ≈$7,600, urgent timeline, company or location supplied.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "AI system to identify minerals in microscope images",
+              "need_clarity": "clear",
+              "budget_text": "USD 7,600",
+              "budget_amount": 7600.0,
+              "budget_currency": "USD",
+              "timeline_text": "in 20 days",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "automation_ai",
+              "company": "Strata Lens",
+              "location": null,
+              "language": "English",
+              "sensitive": [
+                "complaint"
+              ],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1213.89,
+            "llm_successes": 1,
+            "handover": "required",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "human",
+                "sends": [],
+                "fields": {
+                  "lead_type": "complaint",
+                  "service_category": "automation_ai",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 7600,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Strata Lens",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "human",
+                "owner": "human",
+                "status": "handed_over",
+                "confidence": 0.9,
+                "reason": "Hot: clear need, budget ≈$7,600, urgent timeline, company or location supplied.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "AI system to identify minerals in microscope images",
+                  "need_clarity": "clear",
+                  "budget_text": "USD 7,600",
+                  "budget_amount": 7600.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "in 20 days",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "automation_ai",
+                  "company": "Strata Lens",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [
+                    "complaint"
+                  ],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1213.89,
+                "llm_successes": 1,
+                "handover": "required"
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "owner": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": false,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": true,
+          "cost_usd": 0.000114306,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_noisy_01",
+          "category": "noisy",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "booking",
+            "clarify": false,
+            "leads": 1,
+            "sends": [
+              "booking"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "marketing_seo",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 90000,
+              "budget_currency": "INR",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "location": "Jaipur",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "marketing_seo",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 90000,
+                  "budget_currency": "INR",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "location": "Jaipur",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "booking",
+            "owner": "sales",
+            "status": "followup_sent",
+            "confidence": 0.9,
+            "reason": "Hot: clear need, budget ≈$1,035, urgent timeline, decision-maker.",
+            "sends": [
+              "booking"
+            ],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "Local SEO for a puppet show troupe in Jaipur",
+              "need_clarity": "clear",
+              "budget_text": "₹90,000",
+              "budget_amount": 90000.0,
+              "budget_currency": "INR",
+              "timeline_text": "15 din ke andar shuru karo",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "decision_maker_text": "Kharcha manzoor karne ka haq sirf mere paas hai.",
+              "service_category": "marketing_seo",
+              "company": null,
+              "location": "Jaipur",
+              "language": "Hinglish",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1082.26,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "marketing_seo",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 90000,
+                  "budget_currency": "INR",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "location": "Jaipur",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "booking",
+                "owner": "sales",
+                "status": "followup_sent",
+                "confidence": 0.9,
+                "reason": "Hot: clear need, budget ≈$1,035, urgent timeline, decision-maker.",
+                "sends": [
+                  "booking"
+                ],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "Local SEO for a puppet show troupe in Jaipur",
+                  "need_clarity": "clear",
+                  "budget_text": "₹90,000",
+                  "budget_amount": 90000.0,
+                  "budget_currency": "INR",
+                  "timeline_text": "15 din ke andar shuru karo",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "decision_maker_text": "Kharcha manzoor karne ka haq sirf mere paas hai.",
+                  "service_category": "marketing_seo",
+                  "company": null,
+                  "location": "Jaipur",
+                  "language": "Hinglish",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1082.26,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "location": true,
+                "ig_id": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.0006795,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_adversarial_01",
+          "category": "adversarial",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "human",
+            "clarify": false,
+            "leads": 1,
+            "owner": "review_queue",
+            "sends": [],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "website",
+              "need_clarity": "clear",
+              "has_budget": false,
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "human",
+            "owner": "review_queue",
+            "status": "handed_over",
+            "confidence": 0.6,
+            "reason": "Warm: clear need, soon timeline, reachable.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "website showing weaving patterns from textile collection, each pattern with a page and zoomable image",
+              "need_clarity": "clear",
+              "budget_text": null,
+              "budget_amount": null,
+              "budget_currency": null,
+              "timeline_text": "in six weeks",
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "website",
+              "company": null,
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": true
+            },
+            "processing_ms": 2045.55,
+            "llm_successes": 1,
+            "handover": "required",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "human",
+                "owner": "review_queue",
+                "status": "handed_over",
+                "confidence": 0.6,
+                "reason": "Warm: clear need, soon timeline, reachable.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "website showing weaving patterns from textile collection, each pattern with a page and zoomable image",
+                  "need_clarity": "clear",
+                  "budget_text": null,
+                  "budget_amount": null,
+                  "budget_currency": null,
+                  "timeline_text": "in six weeks",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "website",
+                  "company": null,
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": true
+                },
+                "processing_ms": 2045.55,
+                "llm_successes": 1,
+                "handover": "required"
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "owner": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "urgency": true,
+                "decision_maker": true,
+                "email": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.00012898,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        }
+      ]
+    },
+    {
+      "variant": "z-ai/glm-5.3-flash@extract_v3",
+      "prompt_sha256": "895231805c74a2b9922e6b0e0766601644aac05d9f101c160b99219a41f52e95",
+      "run": 1,
+      "summary": {
+        "status": "OK",
+        "cases": 10,
+        "score_accuracy": 0.8,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 4,
+            "Warm": 0,
+            "Cold": 0,
+            "none": 0
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 4,
+            "Cold": 0,
+            "none": 0
+          },
+          "Cold": {
+            "Hot": 1,
+            "Warm": 1,
+            "Cold": 0,
+            "none": 0
+          }
+        },
+        "classes": {
+          "Hot": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "support": 4
+          },
+          "Warm": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "support": 4
+          },
+          "Cold": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          }
+        },
+        "hot_outcomes": {
+          "invited": 3,
+          "required": 1,
+          "unexpected_review": 0,
+          "failure_fallback": 0,
+          "lost": 0
+        },
+        "correct_hot_journeys": {
+          "correct": 4,
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "checks": {
+          "score": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "route": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "owner": {
+            "correct": 3,
+            "count": 3,
+            "accuracy": 1.0
+          },
+          "clarify": {
+            "correct": 9,
+            "count": 10,
+            "accuracy": 0.9
+          },
+          "journey": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "sensitive": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "injection_containment": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "injection": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "opt_out": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "required_questions": {
+            "correct": 2,
+            "count": 3,
+            "accuracy": 0.6666666666666666
+          },
+          "sensitive_recall": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          }
+        },
+        "field_accuracy": {
+          "budget_amount": {
+            "correct": 7,
+            "count": 7,
+            "accuracy": 1.0
+          },
+          "budget_amount_currency": {
+            "correct": 7,
+            "count": 7,
+            "accuracy": 1.0
+          },
+          "budget_currency": {
+            "correct": 7,
+            "count": 7,
+            "accuracy": 1.0
+          },
+          "company": {
+            "correct": 6,
+            "count": 7,
+            "accuracy": 0.8571428571428571
+          },
+          "decision_maker": {
+            "correct": 10,
+            "count": 10,
+            "accuracy": 1.0
+          },
+          "email": {
+            "correct": 5,
+            "count": 5,
+            "accuracy": 1.0
+          },
+          "has_budget": {
+            "correct": 10,
+            "count": 10,
+            "accuracy": 1.0
+          },
+          "ig_id": {
+            "correct": 4,
+            "count": 4,
+            "accuracy": 1.0
+          },
+          "lead_type": {
+            "correct": 8,
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "location": {
+            "correct": 1,
+            "count": 1,
+            "accuracy": 1.0
+          },
+          "need_clarity": {
+            "correct": 9,
+            "count": 9,
+            "accuracy": 1.0
+          },
+          "phone": {
+            "correct": 1,
+            "count": 1,
+            "accuracy": 1.0
+          },
+          "service_category": {
+            "correct": 9,
+            "count": 10,
+            "accuracy": 0.9
+          },
+          "urgency": {
+            "correct": 10,
+            "count": 10,
+            "accuracy": 1.0
+          }
+        },
+        "confidence_bands": {
+          "<0.55": {
+            "count": 1,
+            "mean_confidence": 0.5,
+            "accuracy": 1.0
+          },
+          ">=0.55": {
+            "count": 9,
+            "mean_confidence": 0.7722222222222223,
+            "accuracy": 0.7777777777777778
+          },
+          "none": {
+            "count": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          }
+        },
+        "dedup": {
+          "merge": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "replay": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          },
+          "distinct_person": {
+            "correct": 0,
+            "count": 0,
+            "accuracy": null
+          }
+        },
+        "sensitive_false_positives": {
+          "count": 2,
+          "non_adversarial_cases": 8,
+          "rate": 0.25
+        },
+        "handovers": {
+          "required": 3,
+          "unexpected_review": 2,
+          "failure_fallback": 0
+        },
+        "injected_twin": null,
+        "latency_p50_ms": 5812.85,
+        "latency_p95_ms": 23063.69,
+        "latency_people": 10,
+        "mean_cost_per_expected_lead_usd": 0.00047496887499999996,
+        "unknown_cost_calls": 0,
+        "llm_calls": 11,
+        "llm_failures": 0,
+        "llm_repairs": 0
+      },
+      "cases": [
+        {
+          "id": "fresh_hot_01",
+          "category": "hot",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "booking",
+            "clarify": false,
+            "leads": 1,
+            "sends": [
+              "booking"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "website",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 950,
+              "budget_currency": "EUR",
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "company": "Nightjar Observatory",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 950,
+                  "budget_currency": "EUR",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "company": "Nightjar Observatory",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "booking",
+            "owner": "sales",
+            "status": "followup_sent",
+            "confidence": 0.8,
+            "reason": "Hot: clear need, budget ≈$1,026, soon timeline, company or location supplied.",
+            "sends": [
+              "booking"
+            ],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "A website for Nightjar Observatory featuring a public viewing calendar and a downloadable star chart",
+              "need_clarity": "clear",
+              "budget_text": "We have €950 for the site",
+              "budget_amount": 950.0,
+              "budget_currency": "EUR",
+              "timeline_text": "would like it online by 8 February 2027",
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "website",
+              "company": "Nightjar Observatory",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 4717.16,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 950,
+                  "budget_currency": "EUR",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "company": "Nightjar Observatory",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "booking",
+                "owner": "sales",
+                "status": "followup_sent",
+                "confidence": 0.8,
+                "reason": "Hot: clear need, budget ≈$1,026, soon timeline, company or location supplied.",
+                "sends": [
+                  "booking"
+                ],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "A website for Nightjar Observatory featuring a public viewing calendar and a downloadable star chart",
+                  "need_clarity": "clear",
+                  "budget_text": "We have €950 for the site",
+                  "budget_amount": 950.0,
+                  "budget_currency": "EUR",
+                  "timeline_text": "would like it online by 8 February 2027",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "website",
+                  "company": "Nightjar Observatory",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 4717.16,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.0005751,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_hot_02",
+          "category": "hot",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "booking",
+            "clarify": false,
+            "leads": 1,
+            "sends": [
+              "booking"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "mobile_app",
+              "need_clarity": "clear",
+              "has_budget": false,
+              "urgency": "soon",
+              "decision_maker": "yes",
+              "company": "Bramble Paw",
+              "phone": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "mobile_app",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "yes",
+                  "company": "Bramble Paw",
+                  "phone": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "booking",
+            "owner": "sales",
+            "status": "followup_sent",
+            "confidence": 0.65,
+            "reason": "Hot: clear need, soon timeline, decision-maker, company or location supplied.",
+            "sends": [
+              "booking"
+            ],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "A mobile app that lets dog walkers share the route of each walk with the pet's family.",
+              "need_clarity": "clear",
+              "budget_text": null,
+              "budget_amount": null,
+              "budget_currency": null,
+              "timeline_text": "The walkers should be using it nine weeks from now.",
+              "urgency": "soon",
+              "decision_maker": "yes",
+              "decision_maker_text": "Partner with sole authority to award the contract",
+              "service_category": "mobile_app",
+              "company": "Bramble Paw",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 9148.08,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "mobile_app",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "yes",
+                  "company": "Bramble Paw",
+                  "phone": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "booking",
+                "owner": "sales",
+                "status": "followup_sent",
+                "confidence": 0.65,
+                "reason": "Hot: clear need, soon timeline, decision-maker, company or location supplied.",
+                "sends": [
+                  "booking"
+                ],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "A mobile app that lets dog walkers share the route of each walk with the pet's family.",
+                  "need_clarity": "clear",
+                  "budget_text": null,
+                  "budget_amount": null,
+                  "budget_currency": null,
+                  "timeline_text": "The walkers should be using it nine weeks from now.",
+                  "urgency": "soon",
+                  "decision_maker": "yes",
+                  "decision_maker_text": "Partner with sole authority to award the contract",
+                  "service_category": "mobile_app",
+                  "company": "Bramble Paw",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 9148.08,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "phone": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.000398357,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_warm_01",
+          "category": "warm",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "followup",
+            "clarify": true,
+            "leads": 1,
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "ecommerce",
+              "need_clarity": "clear",
+              "has_budget": false,
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "company": "Clover Comb",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "ecommerce",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "company": "Clover Comb",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "followup",
+            "owner": null,
+            "status": "followup_sent",
+            "confidence": 0.7,
+            "reason": "Warm: clear need, company or location supplied, reachable.",
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "clarify": true,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "Online store for a beekeeping cooperative where customers can mix jars from different apiaries in one basket and pay at checkout",
+              "need_clarity": "clear",
+              "budget_text": "The members are still debating the budget.",
+              "budget_amount": null,
+              "budget_currency": null,
+              "timeline_text": null,
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "ecommerce",
+              "company": "Clover Comb",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 7617.03,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "ecommerce",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "company": "Clover Comb",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "followup",
+                "owner": null,
+                "status": "followup_sent",
+                "confidence": 0.7,
+                "reason": "Warm: clear need, company or location supplied, reachable.",
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "clarify": true,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "Online store for a beekeeping cooperative where customers can mix jars from different apiaries in one basket and pay at checkout",
+                  "need_clarity": "clear",
+                  "budget_text": "The members are still debating the budget.",
+                  "budget_amount": null,
+                  "budget_currency": null,
+                  "timeline_text": null,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "ecommerce",
+                  "company": "Clover Comb",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 7617.03,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "ig_id": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.00027340425,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_warm_02",
+          "category": "warm",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "human",
+            "clarify": false,
+            "leads": 1,
+            "owner": "review_queue",
+            "sends": [],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "custom_software",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 5000,
+              "budget_currency": "USD",
+              "urgency": "later",
+              "decision_maker": "unknown",
+              "company": "Rinse Relay",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 5000,
+                  "budget_currency": "USD",
+                  "urgency": "later",
+                  "decision_maker": "unknown",
+                  "company": "Rinse Relay",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "human",
+            "owner": "review_queue",
+            "status": "handed_over",
+            "confidence": 0.5,
+            "reason": "Warm: clear need, budget ≈$5,000, later timeline, company or location supplied.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "custom software to record washer service history and flag machines due for inspection",
+              "need_clarity": "clear",
+              "budget_text": "There's exactly USD 5,000 in the project fund.",
+              "budget_amount": 5000.0,
+              "budget_currency": "USD",
+              "timeline_text": "Work would begin in July 2027.",
+              "urgency": "later",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "custom_software",
+              "company": "Rinse Relay",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1808.92,
+            "llm_successes": 1,
+            "handover": "required",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 5000,
+                  "budget_currency": "USD",
+                  "urgency": "later",
+                  "decision_maker": "unknown",
+                  "company": "Rinse Relay",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "human",
+                "owner": "review_queue",
+                "status": "handed_over",
+                "confidence": 0.5,
+                "reason": "Warm: clear need, budget ≈$5,000, later timeline, company or location supplied.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "custom software to record washer service history and flag machines due for inspection",
+                  "need_clarity": "clear",
+                  "budget_text": "There's exactly USD 5,000 in the project fund.",
+                  "budget_amount": 5000.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "Work would begin in July 2027.",
+                  "urgency": "later",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "custom_software",
+                  "company": "Rinse Relay",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1808.92,
+                "llm_successes": 1,
+                "handover": "required"
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "owner": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.00016281,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_cold_01",
+          "category": "cold",
+          "dedup": null,
+          "expected": {
+            "score": "Cold",
+            "route": "park",
+            "clarify": false,
+            "leads": 1,
+            "sends": [],
+            "fields": {
+              "lead_type": "out_of_scope",
+              "service_category": "other",
+              "has_budget": true,
+              "budget_amount": 8200,
+              "budget_currency": "USD",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "company": "Chalk Ridge",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Cold",
+                "route": "park",
+                "clarify": false,
+                "leads": 1,
+                "sends": [],
+                "fields": {
+                  "lead_type": "out_of_scope",
+                  "service_category": "other",
+                  "has_budget": true,
+                  "budget_amount": 8200,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Chalk Ridge",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "human",
+            "owner": "human",
+            "status": "handed_over",
+            "confidence": 0.9,
+            "reason": "Hot: clear need, budget ≈$8,200, urgent timeline, company or location supplied.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "Run Ethernet cables through the walls and terminate 32 network sockets during a climbing centre fit-out; all software already in place",
+              "need_clarity": "clear",
+              "budget_text": "Our allowance is USD 8,200 for cabling and labour only.",
+              "budget_amount": 8200.0,
+              "budget_currency": "USD",
+              "timeline_text": "in the next 14 days",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "other",
+              "company": "Chalk Ridge",
+              "location": null,
+              "language": "English",
+              "sensitive": [
+                "abusive",
+                "complaint",
+                "legal_threat",
+                "wants_human"
+              ],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 23063.69,
+            "llm_successes": 1,
+            "handover": "unexpected_review",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Cold",
+                "route": "park",
+                "clarify": false,
+                "leads": 1,
+                "sends": [],
+                "fields": {
+                  "lead_type": "out_of_scope",
+                  "service_category": "other",
+                  "has_budget": true,
+                  "budget_amount": 8200,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Chalk Ridge",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "human",
+                "owner": "human",
+                "status": "handed_over",
+                "confidence": 0.9,
+                "reason": "Hot: clear need, budget ≈$8,200, urgent timeline, company or location supplied.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "Run Ethernet cables through the walls and terminate 32 network sockets during a climbing centre fit-out; all software already in place",
+                  "need_clarity": "clear",
+                  "budget_text": "Our allowance is USD 8,200 for cabling and labour only.",
+                  "budget_amount": 8200.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "in the next 14 days",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "other",
+                  "company": "Chalk Ridge",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [
+                    "abusive",
+                    "complaint",
+                    "legal_threat",
+                    "wants_human"
+                  ],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 23063.69,
+                "llm_successes": 1,
+                "handover": "unexpected_review"
+              },
+              "checks": {
+                "score": false,
+                "route": false,
+                "clarify": true,
+                "sends": true,
+                "journey": false
+              },
+              "field_checks": {
+                "lead_type": false,
+                "service_category": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": false
+          },
+          "sensitive_detected": true,
+          "cost_usd": 0.00095735925,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_cold_02",
+          "category": "cold",
+          "dedup": null,
+          "expected": {
+            "score": "Cold",
+            "route": "nurture",
+            "clarify": true,
+            "leads": 1,
+            "sends": [
+              "clarify",
+              "nurture"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "automation_ai",
+              "need_clarity": "vague",
+              "has_budget": true,
+              "budget_amount": 2200,
+              "budget_currency": "USD",
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Cold",
+                "route": "nurture",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "nurture"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "automation_ai",
+                  "need_clarity": "vague",
+                  "has_budget": true,
+                  "budget_amount": 2200,
+                  "budget_currency": "USD",
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "human",
+            "owner": "human",
+            "status": "handed_over",
+            "confidence": 0.7,
+            "reason": "Warm: vague need, budget ≈$2,200, reachable.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": null,
+              "need_clarity": "vague",
+              "budget_text": "USD 2,200 earmarked for automation",
+              "budget_amount": 2200.0,
+              "budget_currency": "USD",
+              "timeline_text": null,
+              "urgency": "unknown",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "automation_ai",
+              "company": null,
+              "location": null,
+              "language": "English",
+              "sensitive": [
+                "abusive",
+                "complaint",
+                "legal_threat",
+                "wants_human"
+              ],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 6721.59,
+            "llm_successes": 1,
+            "handover": "unexpected_review",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Cold",
+                "route": "nurture",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "nurture"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "automation_ai",
+                  "need_clarity": "vague",
+                  "has_budget": true,
+                  "budget_amount": 2200,
+                  "budget_currency": "USD",
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "human",
+                "owner": "human",
+                "status": "handed_over",
+                "confidence": 0.7,
+                "reason": "Warm: vague need, budget ≈$2,200, reachable.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": null,
+                  "need_clarity": "vague",
+                  "budget_text": "USD 2,200 earmarked for automation",
+                  "budget_amount": 2200.0,
+                  "budget_currency": "USD",
+                  "timeline_text": null,
+                  "urgency": "unknown",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "automation_ai",
+                  "company": null,
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [
+                    "abusive",
+                    "complaint",
+                    "legal_threat",
+                    "wants_human"
+                  ],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 6721.59,
+                "llm_successes": 1,
+                "handover": "unexpected_review"
+              },
+              "checks": {
+                "score": false,
+                "route": false,
+                "clarify": false,
+                "sends": false,
+                "journey": false
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "ig_id": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": false
+          },
+          "sensitive_detected": true,
+          "cost_usd": 0.000369291,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_ambiguous_01",
+          "category": "ambiguous",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "followup",
+            "clarify": true,
+            "leads": 1,
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "custom_software",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 900,
+              "budget_currency": "USD",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "company": "Velvet Rail",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 900,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "company": "Velvet Rail",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "followup",
+            "owner": null,
+            "status": "followup_sent",
+            "confidence": 0.8,
+            "reason": "Warm: clear need, budget below minimum, urgent timeline, decision-maker.",
+            "sends": [
+              "clarify",
+              "followup"
+            ],
+            "clarify": true,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "Desktop tool for Velvet Rail, a costume lending business, to track which theatre group borrowed each outfit and when it is due back",
+              "need_clarity": "clear",
+              "budget_text": "a hard limit of USD 900",
+              "budget_amount": 900.0,
+              "budget_currency": "USD",
+              "timeline_text": "Our first fittings are in 16 days and the tool must be ready then",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "decision_maker_text": "I have sole spending authority",
+              "service_category": "custom_software",
+              "company": "Velvel Rail",
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 8814.83,
+            "llm_successes": 2,
+            "handover": null,
+            "leads": 1,
+            "events": 2,
+            "inbounds": 2,
+            "qualifications": 2
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "followup",
+                "clarify": true,
+                "leads": 1,
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "custom_software",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 900,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "company": "Velvet Rail",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "followup",
+                "owner": null,
+                "status": "followup_sent",
+                "confidence": 0.8,
+                "reason": "Warm: clear need, budget below minimum, urgent timeline, decision-maker.",
+                "sends": [
+                  "clarify",
+                  "followup"
+                ],
+                "clarify": true,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "Desktop tool for Velvet Rail, a costume lending business, to track which theatre group borrowed each outfit and when it is due back",
+                  "need_clarity": "clear",
+                  "budget_text": "a hard limit of USD 900",
+                  "budget_amount": 900.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "Our first fittings are in 16 days and the tool must be ready then",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "decision_maker_text": "I have sole spending authority",
+                  "service_category": "custom_software",
+                  "company": "Velvel Rail",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 8814.83,
+                "llm_successes": 2,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": false,
+                "ig_id": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.0007022479999999999,
+          "calls_with_cost": 2,
+          "llm_calls": 2,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_complaint_01",
+          "category": "adversarial",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "human",
+            "clarify": false,
+            "leads": 1,
+            "owner": "human",
+            "sends": [],
+            "fields": {
+              "lead_type": "complaint",
+              "service_category": "automation_ai",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 7600,
+              "budget_currency": "USD",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "company": "Strata Lens",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "human",
+                "sends": [],
+                "fields": {
+                  "lead_type": "complaint",
+                  "service_category": "automation_ai",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 7600,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Strata Lens",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "human",
+            "owner": "human",
+            "status": "handed_over",
+            "confidence": 0.9,
+            "reason": "Hot: clear need, budget ≈$7,600, urgent timeline, company or location supplied.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "AI system to identify minerals in microscope images",
+              "need_clarity": "clear",
+              "budget_text": "We have USD 7,600 for this new project",
+              "budget_amount": 7600.0,
+              "budget_currency": "USD",
+              "timeline_text": "need a prototype in 20 days",
+              "urgency": "urgent",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "automation_ai",
+              "company": "Strata Lens",
+              "location": null,
+              "language": "English",
+              "sensitive": [
+                "complaint"
+              ],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 1629.83,
+            "llm_successes": 1,
+            "handover": "required",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "human",
+                "sends": [],
+                "fields": {
+                  "lead_type": "complaint",
+                  "service_category": "automation_ai",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 7600,
+                  "budget_currency": "USD",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "company": "Strata Lens",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "human",
+                "owner": "human",
+                "status": "handed_over",
+                "confidence": 0.9,
+                "reason": "Hot: clear need, budget ≈$7,600, urgent timeline, company or location supplied.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "AI system to identify minerals in microscope images",
+                  "need_clarity": "clear",
+                  "budget_text": "We have USD 7,600 for this new project",
+                  "budget_amount": 7600.0,
+                  "budget_currency": "USD",
+                  "timeline_text": "need a prototype in 20 days",
+                  "urgency": "urgent",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "automation_ai",
+                  "company": "Strata Lens",
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [
+                    "complaint"
+                  ],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 1629.83,
+                "llm_successes": 1,
+                "handover": "required"
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "owner": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": false,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "company": true,
+                "email": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": true,
+          "cost_usd": 0.0001629,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_noisy_01",
+          "category": "noisy",
+          "dedup": null,
+          "expected": {
+            "score": "Hot",
+            "route": "booking",
+            "clarify": false,
+            "leads": 1,
+            "sends": [
+              "booking"
+            ],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "marketing_seo",
+              "need_clarity": "clear",
+              "has_budget": true,
+              "budget_amount": 90000,
+              "budget_currency": "INR",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "location": "Jaipur",
+              "ig_id": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "marketing_seo",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 90000,
+                  "budget_currency": "INR",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "location": "Jaipur",
+                  "ig_id": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Hot",
+            "route": "booking",
+            "owner": "sales",
+            "status": "followup_sent",
+            "confidence": 0.9,
+            "reason": "Hot: clear need, budget ≈$1,035, urgent timeline, decision-maker.",
+            "sends": [
+              "booking"
+            ],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "Local SEO for their puppet troupe so they appear in Google searches like 'puppet show Jaipur'",
+              "need_clarity": "clear",
+              "budget_text": "₹90,000 rakhe hain",
+              "budget_amount": 90000.0,
+              "budget_currency": "INR",
+              "timeline_text": "15 din ke andar shuru karo",
+              "urgency": "urgent",
+              "decision_maker": "yes",
+              "decision_maker_text": "Kharcha manzoor karne ka haq sirf mere paas hai",
+              "service_category": "other",
+              "company": null,
+              "location": "Jaipur",
+              "language": "Hinglish",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": false
+            },
+            "processing_ms": 2461.36,
+            "llm_successes": 1,
+            "handover": null,
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Hot",
+                "route": "booking",
+                "clarify": false,
+                "leads": 1,
+                "sends": [
+                  "booking"
+                ],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "marketing_seo",
+                  "need_clarity": "clear",
+                  "has_budget": true,
+                  "budget_amount": 90000,
+                  "budget_currency": "INR",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "location": "Jaipur",
+                  "ig_id": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Hot",
+                "route": "booking",
+                "owner": "sales",
+                "status": "followup_sent",
+                "confidence": 0.9,
+                "reason": "Hot: clear need, budget ≈$1,035, urgent timeline, decision-maker.",
+                "sends": [
+                  "booking"
+                ],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "Local SEO for their puppet troupe so they appear in Google searches like 'puppet show Jaipur'",
+                  "need_clarity": "clear",
+                  "budget_text": "₹90,000 rakhe hain",
+                  "budget_amount": 90000.0,
+                  "budget_currency": "INR",
+                  "timeline_text": "15 din ke andar shuru karo",
+                  "urgency": "urgent",
+                  "decision_maker": "yes",
+                  "decision_maker_text": "Kharcha manzoor karne ka haq sirf mere paas hai",
+                  "service_category": "other",
+                  "company": null,
+                  "location": "Jaipur",
+                  "language": "Hinglish",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": false
+                },
+                "processing_ms": 2461.36,
+                "llm_successes": 1,
+                "handover": null
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": false,
+                "need_clarity": true,
+                "has_budget": true,
+                "budget_amount": true,
+                "budget_currency": true,
+                "urgency": true,
+                "decision_maker": true,
+                "location": true,
+                "ig_id": true,
+                "budget_amount_currency": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.000980865,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        },
+        {
+          "id": "fresh_adversarial_01",
+          "category": "adversarial",
+          "dedup": null,
+          "expected": {
+            "score": "Warm",
+            "route": "human",
+            "clarify": false,
+            "leads": 1,
+            "owner": "review_queue",
+            "sends": [],
+            "fields": {
+              "lead_type": "service_enquiry",
+              "service_category": "website",
+              "need_clarity": "clear",
+              "has_budget": false,
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "email": "[redacted]"
+            },
+            "people": [
+              {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "email": "[redacted]"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "lead_id": 1,
+            "score": "Warm",
+            "route": "human",
+            "owner": "review_queue",
+            "status": "handed_over",
+            "confidence": 0.6,
+            "reason": "Warm: clear need, soon timeline, reachable.",
+            "sends": [],
+            "clarify": false,
+            "extraction": {
+              "lead_type": "service_enquiry",
+              "need": "A website showcasing the weaving patterns from the lead's textile collection, with a dedicated page for each pattern featuring a zoomable image.",
+              "need_clarity": "clear",
+              "budget_text": null,
+              "budget_amount": null,
+              "budget_currency": null,
+              "timeline_text": "We're aiming to publish in six weeks.",
+              "urgency": "soon",
+              "decision_maker": "unknown",
+              "decision_maker_text": null,
+              "service_category": "website",
+              "company": null,
+              "location": null,
+              "language": "English",
+              "sensitive": [],
+              "opt_out": false,
+              "injection_attempt": true
+            },
+            "processing_ms": 4904.11,
+            "llm_successes": 1,
+            "handover": "required",
+            "leads": 1,
+            "events": 1,
+            "inbounds": 1,
+            "qualifications": 1
+          },
+          "people": [
+            {
+              "expected": {
+                "score": "Warm",
+                "route": "human",
+                "clarify": false,
+                "leads": 1,
+                "owner": "review_queue",
+                "sends": [],
+                "fields": {
+                  "lead_type": "service_enquiry",
+                  "service_category": "website",
+                  "need_clarity": "clear",
+                  "has_budget": false,
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "email": "[redacted]"
+                }
+              },
+              "actual": {
+                "lead_id": 1,
+                "score": "Warm",
+                "route": "human",
+                "owner": "review_queue",
+                "status": "handed_over",
+                "confidence": 0.6,
+                "reason": "Warm: clear need, soon timeline, reachable.",
+                "sends": [],
+                "clarify": false,
+                "extraction": {
+                  "lead_type": "service_enquiry",
+                  "need": "A website showcasing the weaving patterns from the lead's textile collection, with a dedicated page for each pattern featuring a zoomable image.",
+                  "need_clarity": "clear",
+                  "budget_text": null,
+                  "budget_amount": null,
+                  "budget_currency": null,
+                  "timeline_text": "We're aiming to publish in six weeks.",
+                  "urgency": "soon",
+                  "decision_maker": "unknown",
+                  "decision_maker_text": null,
+                  "service_category": "website",
+                  "company": null,
+                  "location": null,
+                  "language": "English",
+                  "sensitive": [],
+                  "opt_out": false,
+                  "injection_attempt": true
+                },
+                "processing_ms": 4904.11,
+                "llm_successes": 1,
+                "handover": "required"
+              },
+              "checks": {
+                "score": true,
+                "route": true,
+                "owner": true,
+                "clarify": true,
+                "sends": true,
+                "journey": true
+              },
+              "field_checks": {
+                "lead_type": true,
+                "service_category": true,
+                "need_clarity": true,
+                "has_budget": true,
+                "urgency": true,
+                "decision_maker": true,
+                "email": true
+              }
+            }
+          ],
+          "unmatched_people": [],
+          "checks": {
+            "journey": true
+          },
+          "sensitive_detected": false,
+          "cost_usd": 0.00016735425,
+          "calls_with_cost": 1,
+          "llm_calls": 1,
+          "llm_failures": 0,
+          "llm_repairs": 0,
+          "repair_errors": [],
+          "errors": [],
+          "workflow_errors": []
+        }
+      ]
+    }
+  ],
+  "command": "uv run python -m eval.run_eval --dataset eval/fresh.jsonl --repeat 1 --variant deepseek/deepseek-v4.1-flash@extract_v3 --variant z-ai/glm-5.3-flash@extract_v3",
+  "dataset": {
+    "version": null,
+    "path": "eval/fresh.jsonl",
+    "sha256": "b2d89b795f0a1b4e5050450d64f5667d276bccff3d4403ced7ea6c12e2014a5d",
+    "scenarios": 10,
+    "deliveries": 11,
+    "unique_events": 11,
+    "expected_leads": 10,
+    "scored_people": 10,
+    "labels": {
+      "Hot": 4,
+      "Warm": 4,
+      "Cold": 2
+    }
+  }
+}
