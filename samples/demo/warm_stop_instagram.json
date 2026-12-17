@@ -1,0 +1,10 @@
+{
+  "object": "instagram",
+  "entry": [{
+    "id": "page_demo_synthetic",
+    "messaging": [{
+      "sender": {"id": "igsid_demo_ceramics", "username": "ceramics_studio_demo"},
+      "message": {"mid": "m_demo_ceramics_stop", "text": "STOP"}
+    }]
+  }]
+}

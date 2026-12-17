@@ -1,0 +1,11 @@
+{
+  "form_id": "contact",
+  "submission_id": "ws_sample_1",
+  "submitted_at": "2026-12-18T09:00:00Z",
+  "fields": {
+    "name": "Mira Demo",
+    "email": "demo@example.com",
+    "company": "GreenCart",
+    "message": "I founded GreenCart in Pune. We need an Android and iOS app with grocery order tracking. Budget ₹8 lakh; launch in 3 weeks. I sign off on this."
+  }
+}
