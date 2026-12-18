@@ -894,6 +894,15 @@ def test_consent_lookalikes_allow_future_genuine_enquiry(db, text, email):
     assert outbox(db) == [("clarify", "sent"), ("booking", "sent")]
 
 
+@pytest.mark.parametrize("withdrawal", ["unsubscribe me from these emails", "stop emailing me"])
+def test_personal_withdrawal_wins_over_feature_request(db, withdrawal):
+    result = handle_webhook(db, StubLLM(incomplete()), website(
+        text=f"Please add a payment button and {withdrawal}.",
+    ))
+    assert result["route"] == "opt_out" and result["status"] == "opted_out"
+    assert outbox(db) == []
+
+
 def test_ambiguous_consent_holds_for_review(db):
     result = handle_webhook(db, StubLLM(incomplete()), website(text="What about unsubscribing?"))
     assert result["status"] == "handed_over" and outbox(db) == []
@@ -963,6 +972,37 @@ def test_audit_error_and_cli_mask_short_international_phone_previous_name_and_es
     assert "+299 12 34 56" not in payload and "Mira Demo" not in payload
 
 
+def test_audit_and_errors_mask_legacy_phone_formats_and_numeric_json(db):
+    class FailedOutput(StubLLM):
+        def extract(self, transcript):
+            return None, {
+                "error": "Failed event website:person@example.com",
+                "raw_outputs": ['{"phone":9876543210,"budget_amount":5000}'],
+            }
+
+    handle_webhook(db, FailedOutput(None), website(
+        "person@example.com", "US office 1-202-555-0123; UK office 0044 7700 900123",
+    ))
+    audit = db.conn.execute("SELECT input_masked, model_output FROM audit").fetchone()
+    error = db.conn.execute("SELECT payload, error FROM error_queue").fetchone()
+    assert audit["input_masked"].count("[phone]") == error["payload"].count("[phone]") == 2
+    assert json.loads(json.loads(audit["model_output"])[0]) == {"phone": "[phone]", "budget_amount": 5000}
+    assert "person@example.com" not in error["error"]
+    row = db.conn.execute("SELECT * FROM messages").fetchone()
+    assert "person@example.com" not in json.dumps(display(row, db.known_contacts(1)))
+
+
+def test_processing_and_late_event_keys_are_masked_in_recovery_and_activity(db):
+    pending = website("person@example.com", "Hi")
+    db.write(lambda: db.claim(normalize(pending)), stage="claim")
+    assert "person@example.com" not in json.dumps(recover(db))
+    late = website("late@example.com", "Hi")
+    late["submitted_at"] = "2026-12-17T09:00:00Z"
+    handle_webhook(db, StubLLM(incomplete()), late)
+    activity = db.conn.execute("SELECT detail FROM activity WHERE kind = 'late_message'").fetchone()
+    assert "late@example.com" not in activity["detail"]
+
+
 @pytest.mark.parametrize(("span", "amount", "owner", "route"), [
     ("$500", 500, True, "followup"),
     ("USD 500", 500, True, "human"),
@@ -1002,10 +1042,14 @@ def test_explicit_budget_range_keeps_an_agreed_lower_bound(db):
     assert "budget_corrected_from_quote" not in json.loads(db.lead(1)["signals"])
 
 
-def test_undecided_budget_adds_no_points_but_missing_budget_can_still_be_hot(db):
-    base = facts(budget_text="No fixed budget yet.", budget_amount=5000, budget_currency="USD",
+@pytest.mark.parametrize(("quote", "amount"), [
+    ("No fixed budget yet.", 5000),
+    ("Budget hasn't been decided yet.", None),
+])
+def test_undecided_budget_adds_no_points_but_missing_budget_can_still_be_hot(db, quote, amount):
+    base = facts(budget_text=quote, budget_amount=amount, budget_currency="USD" if amount is not None else None,
                  timeline_text="in 2 months", urgency="soon")
-    handle_webhook(db, StubLLM(base), website(text="Need a grocery app in 2 months. I sign off on this. No fixed budget yet."))
+    handle_webhook(db, StubLLM(base), website(text=f"Need a grocery app in 2 months. I sign off on this. {quote}"))
     decision = json.loads(db.conn.execute("SELECT decision FROM audit").fetchone()[0])
     assert decision["points"] == 64 and decision["score"] == "Warm" and "budget_mentioned" not in decision["signals"]
     hot = facts(budget_text=None, budget_amount=None, budget_currency=None)
@@ -1013,6 +1057,25 @@ def test_undecided_budget_adds_no_points_but_missing_budget_can_still_be_hot(db)
         "hot", "Need a grocery app in 3 weeks. I sign off on this.", email="second@example.com",
     ))
     assert result["score"] == "Hot" and result["route"] == "booking"
+
+
+@pytest.mark.parametrize(("quote", "amount"), [
+    ("We rejected the $5,000 quote.", None),
+    ("$5,000 is out of reach.", None),
+    ("$5,000 is not approved.", 5000),
+    ("Budget $5,000.", None),
+])
+def test_rejected_or_null_budget_never_invents_readiness(db, quote, amount):
+    llm = StubLLM(facts(
+        budget_text=quote, budget_amount=amount, budget_currency="USD" if amount is not None else None,
+        decision_maker="unknown", decision_maker_text=None,
+    ))
+    result = handle_webhook(db, llm, website(text=f"Need a grocery app in 3 weeks. {quote}"))
+    decision = json.loads(db.conn.execute("SELECT decision FROM audit").fetchone()[0])
+    assert result["score"] == "Warm" and decision["points"] == 55
+    assert json.loads(db.lead(1)["extracted"])["budget_amount"] is None
+    assert not {"budget_corrected_from_quote", "budget_mentioned", "viable_budget"}.intersection(decision["signals"])
+    assert all(template != "booking" for template, _ in outbox(db))
 
 
 def test_unconvertible_amount_is_distinct_from_a_missing_budget(db):

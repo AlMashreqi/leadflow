@@ -108,4 +108,6 @@ The v1 → v2 jump is the main failure-analysis story. Prompt v1 never said whic
 
 Larger models were also tested. DeepSeek V4.1 Flash is perfect on the main set, but on the two blind sets its Hot recall drops to 73–75%. GLM-5.3 flags most ordinary leads as sensitive, so they go to human review. qwen4 v3 is the only model at 100% Hot recall on all three sets.
 
+**Update:** two later changes made the models more comparable. Replacing the sensitive-flags list with yes/no fields (prompt v4) fixed the GLM and qwen3.5-9b over-flagging. Per-model prompts (v5) were then tuned on the main set only. On a 20-case test set frozen before tuning, **DeepSeek V4.1 Flash with its v5 prompt scored 100% / 100% / 20/20**, and qwen4 v3 scored 95% / 100% / 17/20. That's a single run, so the default stays qwen4 v3 until repeated runs confirm it. See the eval report.
+
 For the confusion matrix, field accuracy, how Hot recall is protected, the full failure analysis and the limitations, see **[docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)**. The PRD is in [docs/PRD.md](docs/PRD.md) and the reflection in [docs/REFLECTION.md](docs/REFLECTION.md).

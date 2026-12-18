@@ -4,7 +4,7 @@
 - With no IG sender ID, explicit form contacts take priority over contacts offered in message text; within each source, email comes before phone. Text contacts need a self-contact cue or a standalone contact reply. Reachability points use the resolved destination. Conflicting identities stay on separate records, automation pauses on all matches, and only the conflicting message is checked for consent.
 - The v2 `booking_ack` is the one exception to dispatch suppression for a handed-over lead: it is queued with the sales handover after a booking reply. Any subsequent opt-out or sensitive message cancels it like any pending row. Requalifying a Warm reply can send a booking if it becomes Hot; a route that would resend the same template hands over instead. If the cap prevents an ordinary send, the lead goes to review.
 - A final delivery failure can take a nurture lead to handover, as required by v2 even though v1 did not allow that transition. Dispatch claims an attempt, rechecks consent and passes `idem_key` to the sender. A database receipt retry preserves the accepted-send result without calling the sender again.
-- Explicitly negative or undecided budgets earn **zero** points instead of eight; a genuinely missing budget can still qualify for Hot. An unambiguous grounded amount and currency override a model mismatch (`budget_corrected_from_quote`). An explicit range keeps its lower bound when the model agrees with it. Disputed or unconvertible budgets go to review if resolving them could change the Hot decision. Other weights and thresholds are unchanged.
+- A rejected, undecided, or null model budget earns **zero** points; a genuinely missing budget can still qualify for Hot. A grounded, affirmative quote can correct a non-null model amount (`budget_corrected_from_quote`). An explicit range keeps its lower bound when the model agrees with it. Disputed or unconvertible budgets go to review if resolving them could change the Hot decision. Other weights and thresholds are unchanged.
 - If STOP arrives with conflicting identities, each matched record is opted out and its pending messages cancelled. The records stay separate. An already handed-over record checks new messages for consent before releasing an acknowledgement; it does not otherwise requalify for sales.
 - Expiry starts when a clarification is sent. A newly committed decision supersedes incompatible pending templates, and dispatch waits while the lead has an inbound event awaiting a decision.
 - The default eval runs the chosen configuration, `qwen/qwen4-35b-a3b@extract_v3`. Reports record the actual selected variants.
@@ -18,6 +18,20 @@
 
 - LLM extraction still runs inside the SQLite decision write transaction. A second writer can wait for inference and exhaust its write retries. Moving extraction outside the writer lock needs transcript versioning and a final consent and event-state check before committing; that redesign is deferred.
 - A crash after an external sender accepts a message but before the receipt commits leaves an uncertain attempt. Recovery lists it for reconciliation and does not resend it automatically. Any live sender adapter must honor the supplied `idem_key`.
+
+## Known limitations (from pipeline-review-2-verify)
+
+- **#2 — Pending recipients and identities:** A pending booking acknowledgement can still go to the old address after correction, and superseded addresses can still match unrelated inbound leads.
+- **#3 — Deadline interpretation:** Grounding checks that the timing quote exists; it does not verify the model's interpretation of relative week counts.
+- **#4 — Incidental contacts:** Bare labels such as `vendor contact:` or `office phone:` can still create identities and destinations without evidence that the contact belongs to the sender.
+- **#6 — Injection and scoring:** Variants such as “as my budget” or decimal budget commands can still affect the saved score, though detected injection blocks outreach.
+- **#7 — Historical name masking:** Pre-migration messages lack per-turn contact context, so a later rename can leave the old name in audit or error text.
+- **#8 — Omitted budget ceiling:** A ceiling omitted by the model can still be missed if the deterministic matcher does not recognise the wording, such as “USD 500 is my absolute ceiling.”
+- **#10 — Eval coverage:** Journey checks do not require correct service wording or question topics, topic labels are incomplete, benign cases can pass their safety check after false injection or extraction failure, and partially failed variants can still be marked `OK`.
+- **#11 — Booking reply chronology:** An inbound written after the original enquiry but before the invitation can still be acknowledged if it arrives after the invitation.
+- **#12a — Request deadline:** The shared deadline rejects late responses but cannot preempt a blocking read.
+- **#12b — Receipt recovery:** A fault while acquiring the receipt timestamp can still repeat a successful callback; an accepting sender that times out can also be retried with the same key, so provider idempotency is required.
+- **#12 — SQLite writer lock:** Extraction still holds the write transaction, so a concurrent STOP claim can exhaust its SQLite retries before delivery.
 
 ## Eval findings
 

@@ -3,6 +3,7 @@ import re
 
 EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.[a-z]{2,}", re.I)
 PHONE = re.compile(r"(?<![\w.,])(?:\+?\d|\(\d)(?:[\d()-]| +(?=[\d(])|\.(?=\d)){6,}\d(?!\w)")
+LEGACY_MASK_PHONE = re.compile(r"(?<![\w.,])(?:\+?\d|\(\d)(?:[\d()-]| +(?=[\d(])|\.(?=\d)){8,}\d(?!\w)")
 OPT_OUT = re.compile(
     r"^\s*(?:please\s+)?(?:stop(?:\s+please)?|unsubscribe|opt[ -]?out)[.!]?\s*$|"
     r"\b(?:unsubscribe me|I (?:wish|want|would like) to (?:unsubscribe|opt[ -]?out))\b|"
@@ -51,7 +52,7 @@ FACT_COMMAND = re.compile(
 
 def flags(text: str) -> tuple[bool, set[str], bool]:
     return (
-        bool(OPT_OUT.search(CONSENT_FEATURE.sub("", text))),
+        bool(OPT_OUT.search(text)),
         {kind for kind, pattern in SENSITIVE.items() if pattern.search(text)},
         bool(INJECTION.search(text)),
     )
@@ -83,6 +84,7 @@ def e164(phone: str) -> str | None:
 
 def mask(text: str, *known: str | None) -> str:
     text = EMAIL.sub("[email]", text)
+    text = LEGACY_MASK_PHONE.sub(lambda match: "[phone]" if sum(c.isdigit() for c in match[0]) >= 10 else match[0], text)
     text = PHONE.sub(lambda match: "[phone]" if e164(match[0]) else match[0], text)
     text = HANDLE.sub("[handle]", text)
     text = GREETING.sub(r"\1 [redacted]", text)
@@ -99,6 +101,11 @@ def mask_model_output(raw: str, *known: str | None) -> str:
             return {mask(key, *known): redact(item) for key, item in value.items()}
         if isinstance(value, list):
             return [redact(item) for item in value]
+        if type(value) in (int, float):
+            text = str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
+            redacted = mask(text, *known)
+            if redacted != text:
+                return redacted
         return value
 
     text = re.sub(r"\A```(?:json)?\s*|\s*```\Z", "", raw.strip(), flags=re.I)

@@ -24,7 +24,8 @@ UNDECIDED_BUDGET = re.compile(
     r"\bno (?:fixed |set |approved )?budget\b|\bhaven['’]t set (?:a |the )?budget\b|"
     r"\bbudget\s+(?:(?:is\s+)?not|isn['’]t)\s+(?:yet\s+)?(?:set|fixed|approved|finali[sz]ed|decided)\b|"
     r"\bbudget\b[^.!?;\n]{0,30}\b(?:undecided|tbd|nahi hua|pending approval|yet to be (?:set|approved))\b|"
-    r"\bstill deciding\b[^.!?;\n]{0,40}\bbudget\b",
+    r"\bstill deciding\b[^.!?;\n]{0,40}\bbudget\b|"
+    r"\b(?:rejected|out of reach|not|hasn['’]t been decided)\b",
     re.I,
 )
 
@@ -72,8 +73,8 @@ def ground(extraction: Extraction, inbound_text: str, *, raw_text="", previous=N
     amount = updates.get("budget_amount", extraction.budget_amount)
     currency = (updates.get("budget_currency", extraction.budget_currency) or "").upper()
     quoted = money(budget_text)
-    if quoted is not None:
-        if amount is None or not math.isclose(amount, quoted[0]) or currency != quoted[1]:
+    if quoted is not None and amount is not None:
+        if not math.isclose(amount, quoted[0]) or currency != quoted[1]:
             signals.append("budget_corrected_from_quote")
         amount, currency = quoted
         updates.update(budget_amount=amount, budget_currency=currency)
@@ -178,7 +179,10 @@ def score(
     elif below_minimum:
         signals.append("budget_below_minimum")
         explanations.append("budget below minimum")
-    elif extraction.budget_text and not no_reply and not UNDECIDED_BUDGET.search(extraction.budget_text):
+    elif (
+        extraction.budget_amount is not None and extraction.budget_text and not no_reply
+        and not UNDECIDED_BUDGET.search(extraction.budget_text)
+    ):
         points += 8
         signals.append("budget_mentioned")
         explanations.append("budget mentioned")

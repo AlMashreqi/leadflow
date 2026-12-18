@@ -186,6 +186,40 @@ Same pipeline and prompt v3; only `--variant` changes. The models were added to 
 
 Raw output: `eval/results/bigger-models/`, `bigger-models-heldout/`, `bigger-models-fresh/`, `deepseek-heldout-x3/`, `deepseek-fresh-x3/`.
 
+## Yes/no flags (v4) and per-model prompts (v5), checked on a frozen final test
+
+**Yes/no flags (prompt v4).** The `sensitive` list of values was replaced by four required booleans, and nothing else changed. On the main set (1 run each):
+- full GLM-5.3: 57.5% → **100%** journeys
+- qwen3.5-9b: 32.5% → **92.5%**
+- lfm-3-1.7b: 22.5% → **75%**
+- qwen4 and DeepSeek: unchanged
+
+So the over-flagging came from how those models handle a list of values, not from the models reading every lead as a complaint. Raw output: `eval/results/v4-batch-a/`, `v4-batch-b/`.
+
+**Per-model prompts (v5).** `extract_v5` adds rules for mistakes shared by 3 or more models: service-category boundaries, spam vs vendor, no-need greetings, past-service complaints, and urgency from date distance in week bands. Each `extract_v5_<model>` adds a short section aimed at that model's own quirks.
+
+The tuning used **only the main (dev) set**: `docs/tuning/v4-dev-failures.md`, `docs/tuning/PROMPT_NOTES.md`. The prompt-engineer agent was barred from the blind sets.
+
+**Frozen final test.** `eval/final_test.jsonl` has 20 new cases written by a separate reviewer agent and frozen (SHA-256 `f9695fb6…`) before any v5 result was seen. Single run per model:
+
+| Model · prompt | Score acc. | Hot recall | Journeys | p50 | Cost/lead |
+|---|---:|---:|---:|---:|---:|
+| qwen4-35b-a3b · v3 (current default) | 95.0% | 100% | 17/20 | 1.6 s | $0.00014 |
+| qwen4-35b-a3b · v5_qwen4 | 90.0% | 100% | 18/20 | 1.6 s | $0.00016 |
+| **deepseek-v4.1-flash · v5_deepseek** | **100%** | **100%** | **20/20** | 1.9 s | $0.00022 |
+| qwen3.5-9b · v5_qwen9b | 90.0% | 100% | 17/20 | 1.4 s | unknown (1 failure) |
+| glm-5.3-flash · v5_glmflash | 100% | 100% | 19/20 | 6.9 s | $0.00083 |
+| glm-5.3 · v5_glm | 85.0% | 85.7% | 18/20 | 9.3 s | unknown (3 failures) |
+
+lfm-3-1.7b was not run on the final set: too slow for the time available.
+
+**Reading:**
+- With its own prompt, DeepSeek went from the worst blind generaliser (73–75% Hot recall, all from 6–9-week deadlines tagged `later`) to perfect on unseen cases. The explicit week bands removed that error.
+- Per-model tuning helps the models whose failures were systematic. For qwen4 it adds nothing measurable.
+- This is one run on 20 cases (one case is 5 points), so DeepSeek · v5 and qwen4 · v3 are close. The next step is repeated runs and a larger frozen set before switching the default model.
+
+Raw output: `eval/results/final-test/`.
+
 ## Limitations
 - All data is synthetic. A single team wrote the main dataset and its labels, and they are not externally validated.
 - 40 cases give wide error bars: one case is 2.5 percentage points.

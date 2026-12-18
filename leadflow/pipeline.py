@@ -301,7 +301,7 @@ def handle_webhook(db, llm, payload, *, sender=None, fail_rate=0):
                 hand_over(db, lead_id, "review_queue", reason="consent_ambiguous")
                 action = "human"
             elif late:
-                db.activity(lead_id, "late_message", {"event_key": inbound.event_key})
+                db.activity(lead_id, "late_message", {"event_key": mask(inbound.event_key, *db.known_contacts(lead_id))})
                 if injection or extraction is None:
                     hand_over(db, lead_id, "review_queue", reason="late_safety_review")
                 action = "late_message"
@@ -398,6 +398,8 @@ def recover(db, older_than_hours=0):
         """SELECT event_key, lead_id, coalesce(claimed_at, received_at) AS claimed_at FROM events
            WHERE state = 'processing' AND coalesce(claimed_at, received_at) <= ? ORDER BY claimed_at""", (cutoff,),
     )]
+    for claim in processing:
+        claim["event_key"] = mask(claim["event_key"], *db.known_contacts(claim["lead_id"]))
     pending = [row[0] for row in db.conn.execute("SELECT DISTINCT lead_id FROM outbox WHERE status = 'pending'")]
     for lead_id in pending:
         deliver(db, lead_id)

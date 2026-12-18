@@ -18,13 +18,15 @@ def display(row, known):
     for key in ("sources", "signals", "extracted", "detail", "decision", "model_output"):
         if safe.get(key) is not None:
             safe[key] = json.loads(safe[key])
+    if isinstance(safe.get("detail"), dict) and "event_key" in safe["detail"]:
+        safe["detail"]["event_key"] = mask(safe["detail"]["event_key"], *known)
     if safe.get("extracted"):
         safe["extracted"] = {
             key: mask(value, *known) if isinstance(value, str) else value
             for key, value in safe["extracted"].items()
         }
     safe.pop("contact_context", None)
-    for key in ("company", "text", "body", "payload", "error"):
+    for key in ("company", "text", "body", "payload", "error", "event_key"):
         if safe.get(key):
             safe[key] = mask(safe[key], *known)
     return safe
