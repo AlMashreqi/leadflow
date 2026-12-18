@@ -5,13 +5,13 @@
 | Signal | Points |
 |---|---:|
 | Need | Clear **25**, vague **10**, none **0** |
-| Budget, converted to USD | At least **$5,000: 25**; **$1,000–<$5,000: 20**; explicit **<$1,000: 0**; grounded budget mention without a usable USD amount **8**; no mention **0** |
+| Budget, converted to USD | At least **$5,000: 25**; **$1,000–<$5,000: 20**; explicit **<$1,000: 0**; grounded budget mention without a usable USD amount **8**; no mention or an explicitly negative/undecided budget **0** |
 | Urgency | ASAP or within four weeks **20**; one to three months **14**; over three months **4**; unknown **0** |
 | Decision-maker | Yes **15**, no **5**, unknown **0** |
 | Company or location | Either known **5**, otherwise **0** |
 | Reachable | An available Instagram DM, email, or SMS destination **10**, otherwise **0** |
 
-Fixed USD multipliers: USD `1`, INR `0.0115`, EUR `1.08`, GBP `1.27`, AED `0.27`. An amount in an unsupported or missing currency cannot earn viable-budget points.
+Fixed USD multipliers: USD `1`, INR `0.0115`, EUR `1.08`, GBP `1.27`, AED `0.27`. An amount in an unsupported or missing currency cannot earn viable-budget points. A contradictory or unconvertible amount that could change a Hot decision goes to review.
 
 **Cold** is below 30. **Warm** is 30–64, or 65+ without a passing Hot gate. **Hot** requires 65+, a clear need, and at least **two** of: viable budget (≥$1,000), urgency `urgent` or `soon`, and authority `yes`. An explicit budget below $1,000 caps the label at Warm. A reachable prospect with a clear need, urgent timeline and approval authority can still reach Hot without naming a budget (25 + 20 + 15 + 10 = 70).
 

@@ -3,7 +3,7 @@ import json
 import re
 from datetime import UTC, datetime
 
-from .guardrails import EMAIL, PHONE, without_instructions
+from .guardrails import EMAIL, INJECTION, PHONE, e164, without_instructions
 from .models import InboundLead
 
 DATE_TIME = re.compile(
@@ -14,19 +14,19 @@ LEAD_FORM_CONTACT = {
     "full_name": "name", "email": "email", "phone_number": "phone",
     "company_name": "company",
 }
+EMAIL_INTRO = re.compile(r"\b(?:(?:e-?mail|write to) (?:me|us)(?: at)?|my e-?mail(?: is)?|reach (?:me|us) at|contact)\s*:?\s*$", re.I)
+PHONE_INTRO = re.compile(r"\b(?:(?:call|text|phone)(?: (?:me|us))?(?: (?:on|at))?|reach (?:me|us) (?:at|on)|my (?:phone|number)(?: is)?|contact)\s*:?\s*$", re.I)
 
 
-def e164(phone: str) -> str | None:
-    digits = re.sub(r"[^0-9]", "", phone)
-    if phone.strip().startswith("+"):
-        return f"+{digits}" if 8 <= len(digits) <= 15 and not digits.startswith("0") else None
-    if len(digits) == 11 and digits.startswith("0"):
-        digits = digits[1:]
-    if len(digits) == 10:
-        return f"+91{digits}"
-    if len(digits) == 12 and digits.startswith("91"):
-        return f"+{digits}"
-    return None
+def offered_contacts(text, pattern, intro):
+    standalone = pattern.fullmatch(text.strip(" .!,;\n\t"))
+    if standalone:
+        yield standalone[0]
+        return
+    for line in text.splitlines():
+        for match in pattern.finditer(line):
+            if intro.search(line[:match.start()]):
+                yield match[0]
 
 
 def normalize(payload: dict) -> InboundLead:
@@ -99,21 +99,36 @@ def normalize(payload: dict) -> InboundLead:
         source=source, channel=channel, event_id=str(event_id),
         received_at=(received or datetime.now(UTC)).astimezone(UTC),
         ig_id=str(ig_id) if ig_id else None,
-        **{key: fields.get(key) for key in contact_fields},
+        **{
+            key: None if isinstance(value := fields.get(key), str) and INJECTION.search(value) else value
+            for key in contact_fields
+        },
         message=fields.get("message", ""),
         raw_fields=tuple(
             value for key in (*contact_fields, "message")
             if isinstance(value := fields.get(key), str)
         ) + tuple(answers.values()),
+        consent_values=tuple(
+            value for key, value in answers.items() if key not in LEAD_FORM_CONTACT
+        ) if answers else (fields.get("message", ""),),
     )
     clean_message = without_instructions(lead.message)
-    email = EMAIL.search(without_instructions(lead.email or "")) or EMAIL.search(clean_message)
-    lead.email = email.group().lower() if email else None
+    email = without_instructions(lead.email or "")
+    if EMAIL.fullmatch(email):
+        lead.email, lead.email_source = email.lower(), "form"
+    else:
+        email = next(offered_contacts(clean_message, EMAIL, EMAIL_INTRO), None)
+        lead.email, lead.email_source = (email.lower(), "text") if email else (None, None)
     phone_text = DATE_TIME.sub(" ", clean_message)
     form_phone = DATE_TIME.sub(" ", without_instructions(lead.phone or "")).strip()
-    phone_candidates = [form_phone] if PHONE.fullmatch(form_phone) else []
-    phone_candidates.extend(PHONE.findall(phone_text))
-    lead.phone = next((number for phone in phone_candidates if (number := e164(phone))), None)
+    phone = e164(form_phone) if PHONE.fullmatch(form_phone) else None
+    if phone:
+        lead.phone, lead.phone_source = phone, "form"
+    else:
+        lead.phone = next(
+            (number for candidate in offered_contacts(phone_text, PHONE, PHONE_INTRO) if (number := e164(candidate))), None,
+        )
+        lead.phone_source = "text" if lead.phone else None
     lead.instagram_handle = without_instructions(lead.instagram_handle or "").lower().lstrip("@") or None
     lead.name = without_instructions(lead.name or "") or None
     lead.company = without_instructions(lead.company or "") or None

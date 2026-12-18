@@ -166,10 +166,18 @@ Same pipeline and prompt v3; only `--variant` changes. The models were added to 
 | glm-5.3 | 100% / 100% / **57.5%** | not run | not run | 8.4 s | $0.0043 |
 
 **Findings:**
-- **DeepSeek V4.1 Flash is perfect on the benchmark the prompt was tuned on, but generalises worse.** On the blind sets it missed Hot buyers:
-  - `heldout_hot_01`: it read the buyer as not the decision-maker, with a "later" timeline.
-  - `fresh_hot_02`: it missed a budget given in a lead-form field.
-  - `fresh_cold_01` (Ethernet cabling, out of scope): it scored this Hot and sent a booking invitation, a false positive that reaches a customer.
+- **DeepSeek V4.1 Flash is perfect on the benchmark the prompt was tuned on, but generalises worse.** All 7 of its missed Hot predictions on the blind sets (3 runs each) come from one error: a grounded relative deadline of 6–9 weeks was tagged `later` (over 3 months) instead of `soon`. That knocked out the Hot gate's timing signal. Every other labelled field on those leads was correct.
+
+  | Case | Misses in 3 runs | Grounded timeline |
+  |---|---:|---|
+  | `heldout_hot_01` | 3/3 | "seven weeks from today" |
+  | `heldout_noisy_01` | 1/3 | "6 hafte mein shuru karna hai" (Hinglish: "start in 6 weeks") |
+  | `fresh_hot_02` | 3/3 | "nine weeks from now" |
+
+  (`heldout_hot_01`'s decision-maker really is "no", because the harbour master approves. `fresh_hot_02` has no budget field.)
+
+  Separately, DeepSeek scored `fresh_cold_01` (Ethernet cabling, out of scope) as Hot and sent a booking invitation. That is a scope error, and the worst kind, because it reaches a customer.
+
 - **GLM-5.3 (full) classifies every main case correctly, yet routes only 57.5% of journeys correctly.** On ordinary leads it fills `sensitive` with all four flags. The code honours every sensitive flag, so 13–21 leads per run went to human review. It fails safe but kills automation, the same failure as qwen3.5-9b in a stronger form. It is also the slowest and about 40× qwen4's cost.
 - **GLM-5.3 Flash is competitive but 4× slower, with a long p95** (14–22 s). Its misses were Warm/Hot boundary calls, plus one out-of-scope request (`fresh_cold_01`) sent to review instead of parked.
 - **The decision stands: qwen4-35b-a3b · v3.** It's the only model at 100% Hot recall on all three sets, and the cheapest and fastest.

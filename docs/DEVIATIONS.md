@@ -1,14 +1,23 @@
 # Spec interpretations
 
 - Each `handle_webhook` call accepts one delivery item, as its return value and event key are singular. Instagram envelopes containing more than one supported item are rejected instead of silently losing entries.
-- With no IG sender ID, email and then phone are the fallback destinations. Reachability points use the resolved destination, so an Instagram username alone does not earn them. Conflicting identities stay on their original leads; the oldest receives the inbound message without claiming its conflicting contact fields.
+- With no IG sender ID, explicit form contacts take priority over contacts offered in message text; within each source, email comes before phone. Text contacts need a self-contact cue or a standalone contact reply. Reachability points use the resolved destination. Conflicting identities stay on separate records, automation pauses on all matches, and only the conflicting message is checked for consent.
 - The v2 `booking_ack` is the one exception to dispatch suppression for a handed-over lead: it is queued with the sales handover after a booking reply. Any subsequent opt-out or sensitive message cancels it like any pending row. Requalifying a Warm reply can send a booking if it becomes Hot; a route that would resend the same template hands over instead. If the cap prevents an ordinary send, the lead goes to review.
-- A final delivery failure can take a nurture lead to handover, as required by v2 even though v1 did not allow that transition. The simulated sender is called within the SQLite write transaction after the dispatch checks; a future real sender would need to support the outbox idempotency key itself.
-- A budget with an amount but no supported currency cannot earn viable-budget points; a grounded mention can earn the rubric's mention points. Grounding signals use the names of the invalidated fields, e.g. `ungrounded_budget_amount`.
+- A final delivery failure can take a nurture lead to handover, as required by v2 even though v1 did not allow that transition. Dispatch claims an attempt, rechecks consent and passes `idem_key` to the sender. A database receipt retry preserves the accepted-send result without calling the sender again.
+- Explicitly negative or undecided budgets earn **zero** points instead of eight; a genuinely missing budget can still qualify for Hot. An unambiguous grounded amount and currency override a model mismatch (`budget_corrected_from_quote`). An explicit range keeps its lower bound when the model agrees with it. Disputed or unconvertible budgets go to review if resolving them could change the Hot decision. Other weights and thresholds are unchanged.
 - If STOP arrives with conflicting identities, each matched record is opted out and its pending messages cancelled. The records stay separate. An already handed-over record checks new messages for consent before releasing an acknowledgement; it does not otherwise requalify for sales.
 - Expiry starts when a clarification is sent. A newly committed decision supersedes incompatible pending templates, and dispatch waits while the lead has an inbound event awaiting a decision.
 - The default eval runs the chosen configuration, `qwen/qwen4-35b-a3b@extract_v3`. Reports record the actual selected variants.
 - Dataset v2 requires a clarification followed by booking in `dup_01`, pins `warm_05` to 1 March with no clarification, and grades `dup_03`, `dup_04`, and both people in `dup_05` as Warm. STOP is routing-only. For mixed services, the label reflects the main deliverable: SEO-led web revamps are `marketing_seo`, retail ordering is `ecommerce`, internal portals and management tools are `custom_software`.
+- A `vendor_pitch` with a clear need and at least two Hot-readiness indicators goes to no-send review before parking. The saved classification stays Cold; the evaluator counts labelled Hot handovers caught and other reviews added separately.
+- The evaluator compares each sent template, channel, recipient and intake or expiry turn before masking. Ordered template IDs still have a separate metric. Cases can specify `expected.deliveries` with a `payload_index`, `channel`, `turn`, `service_category` and `questions` per send. Reports contain match booleans, never the recipient from a sent row.
+- `uv run python -m leadflow recover` lists unfinished event keys and uncertain receipts, and drains pending rows that pass dispatch checks. Replay the original payload to complete a stranded claim. Events with demonstrably older source timestamps can still trigger safety rules; they cannot replace newer facts or acknowledge bookings.
+- Extraction retries, provider negotiation and repairs share at most four HTTP requests and one `LLM_TIMEOUT` deadline per extraction.
+
+## Known limitations
+
+- LLM extraction still runs inside the SQLite decision write transaction. A second writer can wait for inference and exhaust its write retries. Moving extraction outside the writer lock needs transcript versioning and a final consent and event-state check before committing; that redesign is deferred.
+- A crash after an external sender accepts a message but before the receipt commits leaves an uncertain attempt. Recovery lists it for reconciliation and does not resend it automatically. Any live sender adapter must honor the supplied `idem_key`.
 
 ## Eval findings
 

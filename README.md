@@ -27,6 +27,7 @@ uv run python -m leadflow ingest samples/website.json
 uv run python -m leadflow leads
 uv run python -m leadflow show 1  # Use the ID returned by ingest or leads.
 uv run python -m leadflow expire  # Process eligible unanswered clarifications.
+uv run python -m leadflow recover  # List interrupted claims and drain eligible pending sends.
 
 # Run offline tests; no API key required.
 uv run pytest -q

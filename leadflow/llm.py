@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from pydantic import ValidationError
 
 from .guardrails import mask
-from .models import Extraction
+from .models import Extraction, ExtractionV4
 
 DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
@@ -21,7 +21,8 @@ OPEN_WEIGHT_MODELS = {
     DEFAULT_MODEL, "liquid/lfm-3-1.7b", "qwen/qwen3.5-9b", "qwen3:1.7b",
     "z-ai/glm-5.3-flash", "z-ai/glm-5.3", "deepseek/deepseek-v4.1-flash",
 }
-PROMPT_VERSIONS = {"extract_v1", "extract_v2", "extract_v3"}
+PROMPT_VERSIONS = {path.stem for path in PROMPT_DIR.glob("extract_*.txt") if path.is_file()}
+MAX_REQUESTS = 4
 _MANDATORY_REASONING: set[tuple[str, str]] = set()
 
 
@@ -60,6 +61,8 @@ class LLM:
         if self.prompt_version not in PROMPT_VERSIONS:
             raise ValueError("Unknown prompt version")
         self.prompt = (PROMPT_DIR / f"{self.prompt_version}.txt").read_text()
+        version = re.match(r"extract_v(\d+)", self.prompt_version)
+        self.extraction_schema = ExtractionV4 if version and int(version[1]) >= 4 else Extraction
         self.base_url = (base_url or os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
         self.openrouter = urlsplit(self.base_url).hostname == "openrouter.ai"
         if api_key is None:
@@ -74,11 +77,12 @@ class LLM:
 
     def extract(self, transcript: str) -> tuple[Extraction | None, dict]:
         start = time.perf_counter()
+        deadline = start + self.timeout
         meta = {
             "model": self.model, "prompt_version": self.prompt_version, "attempts": 0,
             "repairs": 0, "latency_ms": 0, "cost_usd": None,
             "tokens": dict.fromkeys(("prompt_tokens", "completion_tokens", "total_tokens")),
-            "raw_outputs": [], "repair_errors": [], "error": None,
+            "raw_outputs": [], "repair_errors": [], "request_settings": [], "error": None,
         }
         usage_totals = dict.fromkeys(("cost", *meta["tokens"]), 0)
         unknown_usage = set()
@@ -91,7 +95,7 @@ class LLM:
         body = {
             "model": self.model, "messages": messages, "temperature": 0, "max_tokens": self.max_tokens,
             "response_format": {"type": "json_schema", "json_schema": {
-                "name": "lead_extraction", "strict": True, "schema": Extraction.model_json_schema(),
+                "name": "lead_extraction", "strict": True, "schema": self.extraction_schema.model_json_schema(),
             }},
         }
         headers = {"Content-Type": "application/json"}
@@ -111,7 +115,7 @@ class LLM:
                 hit_token_limit = False
                 got_response = False
                 try:
-                    response = self._request(body, headers, meta)
+                    response = self._request(body, headers, meta, deadline)
                     got_response = True
                     usage = response.get("usage")
                     if usage is None:
@@ -138,7 +142,8 @@ class LLM:
                         raise ValueError("Expected text in completion content")
                     raw = content.replace(self.api_key, "[secret]") if self.api_key else content
                     data = re.sub(r"\A```(?:json)?\s*|\s*```\Z", "", raw.strip(), flags=re.I)
-                    extraction = Extraction.model_validate(json.loads(data))
+                    parsed = self.extraction_schema.model_validate(json.loads(data))
+                    extraction = parsed.to_extraction() if isinstance(parsed, ExtractionV4) else parsed
                 except (OSError, HTTPException) as exc:
                     if isinstance(exc, HTTPError):
                         meta["error"] = f"HTTP {exc.code}" + (f": {exc.msg}" if exc.msg else "")
@@ -161,7 +166,7 @@ class LLM:
                         detail = detail.replace(self.api_key, "[secret]")
                     meta["error"] = detail
                     meta["raw_outputs"].append(raw)
-                    if repair == 2:
+                    if repair == 2 or meta["attempts"] >= MAX_REQUESTS or time.perf_counter() >= deadline:
                         break
                     meta["repairs"] += 1
                     meta["repair_errors"].append(mask(detail)[:200])
@@ -179,10 +184,13 @@ class LLM:
         meta["latency_ms"] = round((time.perf_counter() - start) * 1000, 2)
         return extraction, meta
 
-    def _request(self, body: dict, headers: dict, meta: dict) -> dict:
+    def _request(self, body: dict, headers: dict, meta: dict, deadline: float) -> dict:
         model_key = (self.base_url, self.model)
         attempt = 0
         while True:
+            remaining = deadline - time.perf_counter()
+            if remaining <= 0 or meta["attempts"] >= MAX_REQUESTS:
+                raise TimeoutError("Extraction request budget exhausted")
             outgoing = body
             if model_key in _MANDATORY_REASONING:
                 outgoing = {key: value for key, value in body.items() if key != "reasoning"}
@@ -190,10 +198,15 @@ class LLM:
             request = Request(
                 f"{self.base_url}/chat/completions", json.dumps(outgoing).encode(), headers,
             )
+            settings = {"max_tokens": outgoing["max_tokens"], "reasoning": outgoing.get("reasoning")}
+            if settings not in meta["request_settings"]:
+                meta["request_settings"].append(settings)
             meta["attempts"] += 1
             try:
-                with urlopen(request, timeout=self.timeout) as response:
+                with urlopen(request, timeout=remaining) as response:
                     result = json.load(response)
+                if time.perf_counter() >= deadline:
+                    raise TimeoutError("Extraction deadline reached")
                 if not isinstance(result, dict):
                     raise ValueError("Expected a completion object")
                 if isinstance(result.get("error"), dict):
@@ -221,12 +234,15 @@ class LLM:
                 ):
                     _MANDATORY_REASONING.add(model_key)
                     continue
-                if attempt == 3 or not (exc.code == 429 or 500 <= exc.code <= 599):
+                if meta["attempts"] >= MAX_REQUESTS or not (exc.code == 429 or 500 <= exc.code <= 599):
                     if self.api_key:
                         detail = detail.replace(self.api_key, "[secret]")
                     raise HTTPError(request.full_url, exc.code, mask(detail)[:200], {}, None) from None
             except (OSError, HTTPException):
-                if attempt == 3:
+                if meta["attempts"] >= MAX_REQUESTS:
                     raise
-            time.sleep(2**attempt)
+            delay = 2**attempt
+            if delay >= deadline - time.perf_counter():
+                raise TimeoutError("Extraction deadline reached") from None
+            time.sleep(delay)
             attempt += 1
